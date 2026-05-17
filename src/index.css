@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #fafcfd;
+    --bg-card: #ffffff;
+    --text: #0f2430;
+    --text-muted: #6b7f8c;
+    --border: #e4eef2;
+    --accent: #6bb8cc;
+    --accent-deep: #4a9db5;
+    --glow: linear-gradient(135deg, #c9e8ee 0%, #9dd4e0 45%, #fafcfd 100%);
+  }
+
+  [data-theme="dark"] {
+    --bg-page: #0a1520;
+    --bg-card: #122230;
+    --text: #e8f2f6;
+    --text-muted: #8aa3b0;
+    --border: #2a4050;
+    --accent: #7ec8db;
+    --accent-deep: #5aa8be;
+    --glow: linear-gradient(135deg, #1a3344 0%, #294958 50%, #0a1520 100%);
+  }
+
+  html {
+    font-family: "Inter", "Noto Sans SC", system-ui, sans-serif;
+  }
+
+  body {
+    @apply antialiased min-h-screen;
+    background: var(--bg-page);
+    color: var(--text);
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-8 md:pt-8;
+  }
+
+  .card-glass {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    @apply rounded-card shadow-soft dark:shadow-soft-dark;
+  }
+
+  .hero-mist {
+    background: var(--glow);
+    @apply rounded-card border border-white/40 p-6 md:p-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-pill px-5 py-2.5 text-sm font-semibold text-white transition active:scale-[0.98] disabled:opacity-50;
+    background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-pill border px-5 py-2.5 text-sm font-semibold transition active:scale-[0.98];
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition;
+    background: color-mix(in srgb, var(--bg-card) 85%, var(--accent) 15%);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .input-field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .label-muted {
+    @apply mb-1.5 block text-xs font-medium;
+    color: var(--text-muted);
+  }
+}
